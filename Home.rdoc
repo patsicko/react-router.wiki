@@ -46,7 +46,7 @@ But teams/new is a more specific match than /teams/:teamId, so <NewTeamForm /> w
 
 ==  Navigation
 
-Use *Link* to let the user change the URL or *useNavigate * to do it yourself (like after form submissions):
+Use *Link* to let the user change the URL or *useNavigate* to do it yourself (like after form submissions):
 
 import { Link } from "react-router-dom";
 
@@ -81,7 +81,7 @@ function Invoices() {
 
 == Reading URL Parameters
 
-Use :style syntax in your route path and ((*useParams()*)) to read them:
+Use :style syntax in your route path and *useParams()* to read them:
 
 import { Routes, Route, useParams } from "react-router-dom";
 
@@ -132,7 +132,7 @@ function App() {
     </Routes>
   );
 }
-This route config defined three route paths:
+*This route config defined three route paths:*
 
 "/invoices"
 "/invoices/sent"
@@ -284,7 +284,9 @@ function App() {
     </Routes>
   );
 }
-Relative Links
+
+== Relative Links
+
 Relative <Link to> values (that do not begin with a /) are relative to the path of the route that rendered them. The two links below will link to /dashboard/invoices and /dashboard/team because they're rendered inside of <Dashboard>. This is really nice when you change a parent's URL or re-arrange your components because all of your links automatically update.
 
 import {
@@ -331,7 +333,9 @@ function App() {
     </Routes>
   );
 }
-"Not Found" Routes
+
+== "Not Found" Routes
+
 When no other route matches the URL, you can render a "not found" route using path="*". This route will match any URL, but will have the weakest precedence so the router will only pick it if no other routes match.
 
 function App() {
