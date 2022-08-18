@@ -3,21 +3,26 @@ REACT ROUTER
 If you're familiar with the JavaScript ecosystem, React, and React Router, this serves as a quick overview of React Router v6 with lots of code and minimal explanations.
 
 
-Installation
+== Installation
 
 npm install react-router-dom@6
-Configuring Routes
+
+== Configuring Routes
+
 import ReactDOM from "react-dom/client";
+
 import {
   BrowserRouter,
   Routes,
   Route,
 } from "react-router-dom";
+
 // import your route components too
 
 const root = ReactDOM.createRoot(
   document.getElementById("root")
 );
+
 root.render(
   <BrowserRouter>
     <Routes>
@@ -32,14 +37,16 @@ root.render(
     </Routes>
   </BrowserRouter>
 );
+
 In previous versions of React Router you had to order your routes a certain way to get the right one to render when multiple routes matched an ambiguous URL. V6 is a lot smarter and will pick the most specific match so you don't have to worry about that anymore. For example, the URL /teams/new matches both of these routes:
 
 <Route path="teams/:teamId" element={<Team />} />
 <Route path="teams/new" element={<NewTeamForm />} />
 But teams/new is a more specific match than /teams/:teamId, so <NewTeamForm /> will render.
 
-Navigation
-Use Link to let the user change the URL or useNavigate to do it yourself (like after form submissions):
+== = Navigation
+
+Use ((*Link *))to let the user change the URL or ((*useNavigate *))to do it yourself (like after form submissions):
 
 import { Link } from "react-router-dom";
 
@@ -71,8 +78,10 @@ function Invoices() {
     </div>
   );
 }
-Reading URL Parameters
-Use :style syntax in your route path and useParams() to read them:
+
+== Reading URL Parameters
+
+Use :style syntax in your route path and ((*useParams()*)) to read them:
 
 import { Routes, Route, useParams } from "react-router-dom";
 
@@ -106,7 +115,9 @@ function Invoice() {
     <Loading />
   );
 }
-Nested Routes
+
+== Nested Routes
+
 This is one of the most powerful features of React Router making it so you don't have to mess around with complicated layout code. The vast majority of your layouts are coupled to segments of the URL and React Router embraces this fully.
 
 Routes can be nested inside one another, and their paths will nest too (child inheriting the parent).
@@ -332,7 +343,9 @@ function App() {
     </Routes>
   );
 }
-Multiple Sets of Routes
+
+== Multiple Sets of Routes
+
 Although you should only ever have a single <Router> in an app, you may have as many <Routes> as you need, wherever you need them. Each <Routes> element operates independently of the others and picks a child route to render.
 
 function App() {
@@ -364,7 +377,9 @@ function App() {
     </div>
   );
 }
-Descendant <Routes>
+
+((*Descendant <Routes>*))
+
 You can render a <Routes> element anywhere you need one, including deep within the component tree of another <Routes>. These will work just the same as any other <Routes>, except they will automatically build on the path of the route that rendered them. If you do this, make sure to put a * at the end of the parent route's path. Otherwise, the parent route won't match the URL when it is longer than the parent route's path, and your descendant <Routes> won't ever show up.
 
 function App() {
