@@ -2,9 +2,9 @@ REACT ROUTER
 
 If you're familiar with the JavaScript ecosystem, React, and React Router, this serves as a quick overview of React Router v6 with lots of code and minimal explanations.
 
-For a complete introduction to React Router, do the Tutorial
-For a deeper understanding of concepts, see Main Concepts
+
 Installation
+
 npm install react-router-dom@6
 Configuring Routes
 import ReactDOM from "react-dom/client";
